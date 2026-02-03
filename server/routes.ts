@@ -5,7 +5,15 @@ import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClie
 
 const ADZUNA_APP_ID = process.env.ADZUNA_APP_ID;
 const ADZUNA_APP_KEY = process.env.ADZUNA_APP_KEY;
-const ADZUNA_BASE_URL = "http://api.adzuna.com/v1/api";
+const ADZUNA_BASE_URL = "https://api.adzuna.com/v1/api";
+
+// Log environment status on startup
+console.log("Adzuna API Config:", {
+  APP_ID_SET: !!ADZUNA_APP_ID,
+  APP_KEY_SET: !!ADZUNA_APP_KEY,
+  APP_ID_LENGTH: ADZUNA_APP_ID?.length || 0,
+  APP_KEY_LENGTH: ADZUNA_APP_KEY?.length || 0,
+});
 
 interface AdzunaJob {
   id: string;
@@ -163,8 +171,14 @@ export async function registerRoutes(
       const response = await fetch(url);
 
       if (!response.ok) {
-        console.error("Adzuna API error:", response.status, response.statusText);
-        return res.status(500).json({ error: "Failed to fetch jobs from Adzuna" });
+        const errorText = await response.text();
+        console.error("Adzuna API error:", response.status, response.statusText, errorText);
+        console.error("Request URL:", url);
+        console.error("ENV Check - APP_ID:", !!ADZUNA_APP_ID, "APP_KEY:", !!ADZUNA_APP_KEY);
+        return res.status(500).json({ 
+          error: "Failed to fetch jobs from Adzuna",
+          details: `Status: ${response.status}, Keys loaded: ${!!ADZUNA_APP_ID && !!ADZUNA_APP_KEY}`
+        });
       }
 
       const data: AdzunaSearchResponse = await response.json();
