@@ -37,3 +37,9 @@ author = "agent"
 task = "shell.exec"
 args = "npm run dev"
 waitForPort = 5000
+
+[userenv]
+
+[userenv.shared]
+ADZUNA_APP_ID = "4f00dd2f"
+ADZUNA_APP_KEY = "c4764d7beea846e5c56f223bf699c79b"
