@@ -1,18 +1,24 @@
+import "dotenv/config";
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { jobSearchSchema, createCheckoutSessionSchema } from "@shared/schema";
 import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
 
-const ADZUNA_APP_ID = process.env.ADZUNA_APP_ID;
-const ADZUNA_APP_KEY = process.env.ADZUNA_APP_KEY;
 const ADZUNA_BASE_URL = "https://api.adzuna.com/v1/api";
+
+// Function to get env vars at runtime (after dotenv loads)
+function getAdzunaCredentials() {
+  const appId = process.env.ADZUNA_APP_ID;
+  const appKey = process.env.ADZUNA_APP_KEY;
+  return { appId, appKey };
+}
 
 // Log environment status on startup
 console.log("Adzuna API Config:", {
-  APP_ID_SET: !!ADZUNA_APP_ID,
-  APP_KEY_SET: !!ADZUNA_APP_KEY,
-  APP_ID_LENGTH: ADZUNA_APP_ID?.length || 0,
-  APP_KEY_LENGTH: ADZUNA_APP_KEY?.length || 0,
+  APP_ID_SET: !!process.env.ADZUNA_APP_ID,
+  APP_KEY_SET: !!process.env.ADZUNA_APP_KEY,
+  APP_ID_LENGTH: process.env.ADZUNA_APP_ID?.length || 0,
+  APP_KEY_LENGTH: process.env.ADZUNA_APP_KEY?.length || 0,
 });
 
 interface AdzunaJob {
@@ -149,10 +155,11 @@ export async function registerRoutes(
       }
 
       const { what, where, page, results_per_page } = validation.data;
+      const { appId, appKey } = getAdzunaCredentials();
 
       const params = new URLSearchParams({
-        app_id: ADZUNA_APP_ID || "",
-        app_key: ADZUNA_APP_KEY || "",
+        app_id: appId || "",
+        app_key: appKey || "",
         results_per_page: results_per_page.toString(),
         "content-type": "application/json",
       });
@@ -174,10 +181,10 @@ export async function registerRoutes(
         const errorText = await response.text();
         console.error("Adzuna API error:", response.status, response.statusText, errorText);
         console.error("Request URL:", url);
-        console.error("ENV Check - APP_ID:", !!ADZUNA_APP_ID, "APP_KEY:", !!ADZUNA_APP_KEY);
+        console.error("ENV Check - APP_ID:", !!appId, "APP_KEY:", !!appKey);
         return res.status(500).json({ 
           error: "Failed to fetch jobs from Adzuna",
-          details: `Status: ${response.status}, Keys loaded: ${!!ADZUNA_APP_ID && !!ADZUNA_APP_KEY}`
+          details: `Status: ${response.status}, Keys loaded: ${!!appId && !!appKey}`
         });
       }
 
@@ -207,7 +214,8 @@ export async function registerRoutes(
         return res.json(cachedJob);
       }
 
-      const searchUrl = `${ADZUNA_BASE_URL}/jobs/us/search/1?app_id=${ADZUNA_APP_ID}&app_key=${ADZUNA_APP_KEY}&what=${id}&results_per_page=50&content-type=application/json`;
+      const { appId, appKey } = getAdzunaCredentials();
+      const searchUrl = `${ADZUNA_BASE_URL}/jobs/us/search/1?app_id=${appId}&app_key=${appKey}&what=${id}&results_per_page=50&content-type=application/json`;
       
       const searchResponse = await fetch(searchUrl);
       
@@ -234,7 +242,8 @@ export async function registerRoutes(
 
   app.get("/api/categories", async (req, res) => {
     try {
-      const url = `${ADZUNA_BASE_URL}/jobs/us/categories?app_id=${ADZUNA_APP_ID}&app_key=${ADZUNA_APP_KEY}`;
+      const { appId, appKey } = getAdzunaCredentials();
+      const url = `${ADZUNA_BASE_URL}/jobs/us/categories?app_id=${appId}&app_key=${appKey}`;
 
       const response = await fetch(url);
 
