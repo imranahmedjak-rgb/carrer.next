@@ -1,0 +1,45 @@
+Project Name: CareerNest.cloud
+
+Persona: Build this as a Senior Full-Stack Developer for a high-end international business client.
+
+Core Objective: Create a complete, "ready-to-use" Remote Job Board application. The app must be fully responsive, elegantly designed, and integrated with the Adzuna API to pull real-time international job data.
+
+1. Design & Layout (The Visual Identity):
+
+Header: A sticky, professional navigation bar with the "CareerNest.cloud" logo (text-based), "Find Jobs," "Categories," and a "Post a Job" button (for UI purposes).
+
+Hero Section: A minimalist search area with a high-impact heading: "Your Global Remote Career Starts Here." Include search inputs for "Job Title" and "Location."
+
+Job Cards: Premium cards showing Job Title, Company Name, Location (Remote), Salary Estimate (if available), and a "View Details" button.
+
+Footer: A 4-column professional footer with "About Us," "Privacy Policy," "Terms of Service," and social media icons.
+
+Color Palette: Professional Navy (#1e293b), Clean White (#ffffff), and Action Blue (#3b82f6).
+
+2. Functional Requirements:
+
+API Integration: Create a backend service (API route) that connects to the Adzuna API.
+
+Dynamic Search: The search bar must actually filter results based on user input.
+
+Pagination: Implement a "Load More" or pagination system to handle millions of potential listings.
+
+Single Job View: When a user clicks a job, show a detailed view with the full description and a direct link to apply.
+
+No VPS dependency: Ensure the app runs entirely within the Replit environment using Next.js.
+
+3. Technical Instructions:
+
+Use Next.js (App Router) and Tailwind CSS.
+
+Create a .env.example file and a config/api.js file to store API credentials.
+
+Ensure the code is clean, commented, and follows international coding standards.
+
+Avoid any complex setup; the app should start immediately when I click "Run."
+
+4. SEO Structure:
+
+Use Semantic HTML (Header, Main, Section, Footer tags).
+
+Ensure every page has an optimized Meta Title and Description for Google ranking.
