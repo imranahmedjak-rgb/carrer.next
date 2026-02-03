@@ -3,7 +3,7 @@
 ## Overview
 CareerNest.cloud is a professional remote job board application that connects job seekers with remote opportunities worldwide. The application integrates with the Adzuna API to provide real-time job listings from international companies.
 
-**Operated by:** Trend Nova World Private Limited
+**Operated by:** Trend Nova World Limited (UK Company No. 16709289)
 
 ## Tech Stack
 - **Frontend**: React 18 with TypeScript, Tailwind CSS, shadcn/ui components
@@ -84,13 +84,26 @@ shared/
 - Action Blue: #3b82f6 (primary/blue-500)
 
 ## Corporate Identity
-- **Company Name**: Trend Nova World Private Limited
+- **Company Name**: Trend Nova World Limited
+- **Company Number**: 16709289
+- **Registered**: England and Wales
+- **Address**: 27 Old Gloucester Street, London, WC1N 3AX, United Kingdom
+- **Email**: info@careernest.cloud
 - **Website**: trendnovaworld.com
 - **Social Media**:
   - LinkedIn: linkedin.com/company/trendnovaworld
   - X (Twitter): x.com/trendnovaworld
   - Facebook: facebook.com/trendnovaworld
   - Instagram: instagram.com/trendnovaworld
+
+## SEO Implementation
+- Comprehensive meta tags (title, description, keywords)
+- Open Graph tags for social sharing
+- Twitter Card tags
+- Structured Data (JSON-LD) for Organization, WebSite, and JobPosting
+- Canonical URLs
+- Geographic tags for UK location
+- Search action schema for Google
 
 ## Running the Application
 The application runs with `npm run dev` which starts both the Express backend and Vite frontend on port 5000.
@@ -108,3 +121,5 @@ The application runs with `npm run dev` which starts both the Express backend an
 - Added Career Resources page
 - Added Remote Work Guide page
 - Added legal pages (Privacy Policy, Terms of Service, Cookie Policy, GDPR)
+- Comprehensive SEO implementation with structured data
+- UK company details and contact information throughout
