@@ -3,6 +3,8 @@
 ## Overview
 CareerNest.cloud is a professional remote job board application that connects job seekers with remote opportunities worldwide. The application integrates with the Adzuna API to provide real-time job listings from international companies.
 
+**Operated by:** Trend Nova World Private Limited
+
 ## Tech Stack
 - **Frontend**: React 18 with TypeScript, Tailwind CSS, shadcn/ui components
 - **Backend**: Express.js with TypeScript
@@ -20,12 +22,18 @@ client/
 │   │   ├── hero.tsx        # Hero section with search
 │   │   ├── job-card.tsx    # Job listing card
 │   │   ├── job-card-skeleton.tsx  # Loading skeleton
-│   │   ├── footer.tsx      # 4-column footer
+│   │   ├── footer.tsx      # 4-column footer (Trend Nova World branding)
 │   │   └── theme-toggle.tsx # Dark/light mode toggle
 │   ├── pages/              # Route pages
 │   │   ├── home.tsx        # Main job listings page
 │   │   ├── job-details.tsx # Single job view
 │   │   ├── categories.tsx  # Browse by category
+│   │   ├── career-resources.tsx  # Career development resources
+│   │   ├── remote-work-guide.tsx # Remote work tips and guide
+│   │   ├── privacy-policy.tsx    # Privacy Policy page
+│   │   ├── terms-of-service.tsx  # Terms of Service page
+│   │   ├── cookie-policy.tsx     # Cookie Policy page
+│   │   ├── gdpr.tsx              # GDPR Compliance page
 │   │   └── not-found.tsx   # 404 page
 │   ├── App.tsx             # Main app with routing
 │   └── index.css           # Theme configuration
@@ -46,6 +54,20 @@ shared/
 6. **Categories**: Browse jobs by category
 7. **Dark/Light Mode**: Theme toggle with localStorage persistence
 8. **Responsive Design**: Mobile-first, works on all devices
+9. **Career Resources**: Professional development tips and guides
+10. **Remote Work Guide**: Complete guide for remote workers
+11. **Legal Pages**: Privacy Policy, Terms of Service, Cookie Policy, GDPR
+
+## Routes
+- `/` - Home page with job search and listings
+- `/job/:id` - Job details page
+- `/categories` - Browse jobs by category
+- `/career-resources` - Career development resources
+- `/remote-work-guide` - Remote work tips and guide
+- `/privacy-policy` - Privacy Policy
+- `/terms-of-service` - Terms of Service
+- `/cookie-policy` - Cookie Policy
+- `/gdpr` - GDPR Compliance
 
 ## API Endpoints
 - `GET /api/jobs` - Search jobs (params: what, where, page, results_per_page)
@@ -61,6 +83,15 @@ shared/
 - Clean White: #ffffff
 - Action Blue: #3b82f6 (primary/blue-500)
 
+## Corporate Identity
+- **Company Name**: Trend Nova World Private Limited
+- **Website**: trendnovaworld.com
+- **Social Media**:
+  - LinkedIn: linkedin.com/company/trendnovaworld
+  - X (Twitter): x.com/trendnovaworld
+  - Facebook: facebook.com/trendnovaworld
+  - Instagram: instagram.com/trendnovaworld
+
 ## Running the Application
 The application runs with `npm run dev` which starts both the Express backend and Vite frontend on port 5000.
 
@@ -73,4 +104,7 @@ The application runs with `npm run dev` which starts both the Express backend an
 - Job listings with "Load More" pagination
 - Job details page with full description
 - Categories browsing page
-- Professional 4-column footer
+- Professional 4-column footer with Trend Nova World branding
+- Added Career Resources page
+- Added Remote Work Guide page
+- Added legal pages (Privacy Policy, Terms of Service, Cookie Policy, GDPR)

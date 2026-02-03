@@ -8,6 +8,12 @@ import { Footer } from "@/components/footer";
 import Home from "@/pages/home";
 import JobDetails from "@/pages/job-details";
 import Categories from "@/pages/categories";
+import CareerResources from "@/pages/career-resources";
+import RemoteWorkGuide from "@/pages/remote-work-guide";
+import PrivacyPolicy from "@/pages/privacy-policy";
+import TermsOfService from "@/pages/terms-of-service";
+import CookiePolicy from "@/pages/cookie-policy";
+import GDPR from "@/pages/gdpr";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -16,6 +22,12 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/job/:id" component={JobDetails} />
       <Route path="/categories" component={Categories} />
+      <Route path="/career-resources" component={CareerResources} />
+      <Route path="/remote-work-guide" component={RemoteWorkGuide} />
+      <Route path="/privacy-policy" component={PrivacyPolicy} />
+      <Route path="/terms-of-service" component={TermsOfService} />
+      <Route path="/cookie-policy" component={CookiePolicy} />
+      <Route path="/gdpr" component={GDPR} />
       <Route component={NotFound} />
     </Switch>
   );
