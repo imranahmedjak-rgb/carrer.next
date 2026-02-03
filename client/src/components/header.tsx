@@ -44,9 +44,11 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button className="hidden md:flex" data-testid="button-post-job">
-            Post a Job
-          </Button>
+          <Link href="/post-job">
+            <Button className="hidden md:flex" data-testid="button-post-job">
+              Post a Job
+            </Button>
+          </Link>
           <Button
             variant="ghost"
             size="icon"
@@ -76,9 +78,11 @@ export function Header() {
                 {item.label}
               </Link>
             ))}
-            <Button className="mt-2 w-full" data-testid="button-post-job-mobile">
-              Post a Job
-            </Button>
+            <Link href="/post-job" onClick={() => setMobileMenuOpen(false)}>
+              <Button className="mt-2 w-full" data-testid="button-post-job-mobile">
+                Post a Job
+              </Button>
+            </Link>
           </nav>
         </div>
       )}

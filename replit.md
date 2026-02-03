@@ -12,6 +12,8 @@ CareerNest.cloud is a professional remote job board application that connects jo
 - **State Management**: TanStack Query (React Query)
 - **Build Tool**: Vite
 - **API Integration**: Adzuna Jobs API
+- **Payment Processing**: Stripe (via Replit Stripe connector)
+- **Database**: PostgreSQL (Neon-backed, for Stripe sync)
 
 ## Project Structure
 ```
@@ -34,12 +36,16 @@ client/
 │   │   ├── terms-of-service.tsx  # Terms of Service page
 │   │   ├── cookie-policy.tsx     # Cookie Policy page
 │   │   ├── gdpr.tsx              # GDPR Compliance page
+│   │   ├── post-job.tsx          # Post a Job page ($5 Stripe payment)
+│   │   ├── post-job-success.tsx  # Payment success page
 │   │   └── not-found.tsx   # 404 page
 │   ├── App.tsx             # Main app with routing
 │   └── index.css           # Theme configuration
 server/
-├── routes.ts               # API endpoints (Adzuna integration)
-├── index.ts                # Express server setup
+├── routes.ts               # API endpoints (Adzuna, Stripe checkout)
+├── index.ts                # Express server setup with Stripe webhooks
+├── stripeClient.ts         # Stripe client and credentials
+├── webhookHandlers.ts      # Stripe webhook processing
 └── storage.ts              # In-memory storage (for future use)
 shared/
 └── schema.ts               # TypeScript types and Zod schemas
@@ -57,6 +63,7 @@ shared/
 9. **Career Resources**: Professional development tips and guides
 10. **Remote Work Guide**: Complete guide for remote workers
 11. **Legal Pages**: Privacy Policy, Terms of Service, Cookie Policy, GDPR
+12. **Job Posting**: Employers can post jobs for $5 USD via Stripe Checkout
 
 ## Routes
 - `/` - Home page with job search and listings
@@ -68,11 +75,17 @@ shared/
 - `/terms-of-service` - Terms of Service
 - `/cookie-policy` - Cookie Policy
 - `/gdpr` - GDPR Compliance
+- `/post-job` - Post a Job (Stripe Checkout $5)
+- `/post-job/success` - Payment Success page
 
 ## API Endpoints
 - `GET /api/jobs` - Search jobs (params: what, where, page, results_per_page)
 - `GET /api/jobs/:id` - Get single job details
 - `GET /api/categories` - Get job categories
+- `GET /api/stripe/config` - Get Stripe publishable key
+- `POST /api/create-checkout-session` - Create Stripe checkout for job posting
+- `GET /api/verify-payment/:sessionId` - Verify payment success
+- `POST /api/stripe/webhook` - Stripe webhook handler
 
 ## Environment Variables
 - `ADZUNA_APP_ID` - Adzuna API application ID
@@ -123,3 +136,7 @@ The application runs with `npm run dev` which starts both the Express backend an
 - Added legal pages (Privacy Policy, Terms of Service, Cookie Policy, GDPR)
 - Comprehensive SEO implementation with structured data
 - UK company details and contact information throughout
+- Added Stripe payment integration for job posting ($5 USD)
+- Post a Job page with form and Stripe Checkout
+- Payment success page with verification
+- 5-column footer layout with "For Employers" section

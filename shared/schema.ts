@@ -53,3 +53,11 @@ export type JobCategory = {
   tag: string;
   label: string;
 };
+
+export const createCheckoutSessionSchema = z.object({
+  jobTitle: z.string().min(3, "Job title must be at least 3 characters").max(100, "Job title must be less than 100 characters"),
+  companyName: z.string().min(2, "Company name must be at least 2 characters").max(100, "Company name must be less than 100 characters"),
+  email: z.string().email("Please enter a valid email address"),
+});
+
+export type CreateCheckoutSessionInput = z.infer<typeof createCheckoutSessionSchema>;

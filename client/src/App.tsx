@@ -15,6 +15,8 @@ import PrivacyPolicy from "@/pages/privacy-policy";
 import TermsOfService from "@/pages/terms-of-service";
 import CookiePolicy from "@/pages/cookie-policy";
 import GDPR from "@/pages/gdpr";
+import PostJob from "@/pages/post-job";
+import PostJobSuccess from "@/pages/post-job-success";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -29,6 +31,8 @@ function Router() {
       <Route path="/terms-of-service" component={TermsOfService} />
       <Route path="/cookie-policy" component={CookiePolicy} />
       <Route path="/gdpr" component={GDPR} />
+      <Route path="/post-job" component={PostJob} />
+      <Route path="/post-job/success" component={PostJobSuccess} />
       <Route component={NotFound} />
     </Switch>
   );

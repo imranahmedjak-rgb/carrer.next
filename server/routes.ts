@@ -1,6 +1,7 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
-import { jobSearchSchema } from "@shared/schema";
+import { jobSearchSchema, createCheckoutSessionSchema } from "@shared/schema";
+import { getUncachableStripeClient, getStripePublishableKey } from "./stripeClient";
 
 const ADZUNA_APP_ID = process.env.ADZUNA_APP_ID;
 const ADZUNA_APP_KEY = process.env.ADZUNA_APP_KEY;
@@ -40,6 +41,90 @@ export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  // Stripe publishable key endpoint
+  app.get("/api/stripe/config", async (req, res) => {
+    try {
+      const publishableKey = await getStripePublishableKey();
+      res.json({ publishableKey });
+    } catch (error) {
+      console.error("Error getting Stripe config:", error);
+      res.status(500).json({ error: "Failed to get Stripe configuration" });
+    }
+  });
+
+  // Create checkout session for job posting ($5 USD)
+  app.post("/api/create-checkout-session", async (req, res) => {
+    try {
+      const validation = createCheckoutSessionSchema.safeParse(req.body);
+
+      if (!validation.success) {
+        return res.status(400).json({ 
+          error: "Invalid input",
+          details: validation.error.errors.map(e => e.message).join(", ")
+        });
+      }
+
+      const { jobTitle, companyName, email } = validation.data;
+
+      const stripe = await getUncachableStripeClient();
+      const baseUrl = `https://${process.env.REPLIT_DOMAINS?.split(',')[0]}`;
+
+      const session = await stripe.checkout.sessions.create({
+        payment_method_types: ['card'],
+        line_items: [
+          {
+            price_data: {
+              currency: 'usd',
+              product_data: {
+                name: 'Job Posting on CareerNest.cloud',
+                description: `Post "${jobTitle}" at ${companyName}`,
+              },
+              unit_amount: 500, // $5.00 in cents
+            },
+            quantity: 1,
+          },
+        ],
+        mode: 'payment',
+        success_url: `${baseUrl}/post-job/success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${baseUrl}/post-job`,
+        customer_email: email,
+        metadata: {
+          jobTitle,
+          companyName,
+          email,
+        },
+      });
+
+      res.json({ url: session.url });
+    } catch (error) {
+      console.error("Error creating checkout session:", error);
+      res.status(500).json({ error: "Failed to create checkout session" });
+    }
+  });
+
+  // Verify payment success
+  app.get("/api/verify-payment/:sessionId", async (req, res) => {
+    try {
+      const { sessionId } = req.params;
+      const stripe = await getUncachableStripeClient();
+      
+      const session = await stripe.checkout.sessions.retrieve(sessionId);
+      
+      if (session.payment_status === 'paid') {
+        res.json({ 
+          success: true,
+          metadata: session.metadata 
+        });
+      } else {
+        res.json({ success: false });
+      }
+    } catch (error) {
+      console.error("Error verifying payment:", error);
+      res.status(500).json({ error: "Failed to verify payment" });
+    }
+  });
+
+  // Adzuna job search
   app.get("/api/jobs", async (req, res) => {
     try {
       const validation = jobSearchSchema.safeParse({

@@ -43,3 +43,6 @@ waitForPort = 5000
 [userenv.shared]
 ADZUNA_APP_ID = "4f00dd2f"
 ADZUNA_APP_KEY = "c4764d7beea846e5c56f223bf699c79b"
+
+[agent]
+integrations = ["stripe:2.0.0"]

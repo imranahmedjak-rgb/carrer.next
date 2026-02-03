@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="border-t bg-slate-900 text-slate-300" data-testid="footer-main">
       <div className="container mx-auto px-4 py-12">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
           <div className="space-y-4">
             <Link href="/" className="flex items-center gap-2" data-testid="link-footer-logo">
               <div className="flex h-9 w-9 items-center justify-center rounded-md bg-primary">
@@ -101,6 +101,19 @@ export function Footer() {
               <li>
                 <Link href="/remote-work-guide" className="transition-colors hover:text-primary" data-testid="link-remote-guide">
                   Remote Work Guide
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white" data-testid="text-footer-section-employers">
+              For Employers
+            </h3>
+            <ul className="space-y-3 text-sm">
+              <li>
+                <Link href="/post-job" className="transition-colors hover:text-primary" data-testid="link-post-job">
+                  Post a Job - $5
                 </Link>
               </li>
             </ul>
